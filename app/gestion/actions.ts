@@ -3,6 +3,8 @@
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 
+// Mode demo public : aucune ecriture dans la base (variable d'environnement Vercel)
+const LECTURE_SEULE = process.env.DEMO_LECTURE_SEULE === "true";
 
 // ==========================
 // CREATE FORMATION
@@ -11,6 +13,8 @@ import { revalidatePath } from "next/cache";
 export async function createFormation(
   formData: FormData
 ) {
+  if (LECTURE_SEULE) return;
+
   const nom = String(
     formData.get("nomFormation") ?? ""
   ).trim();
@@ -42,6 +46,8 @@ export async function createFormation(
 export async function createCours(
   formData: FormData
 ) {
+  if (LECTURE_SEULE) return;
+
   const titre = String(
     formData.get("titre") ?? ""
   ).trim();
@@ -73,6 +79,8 @@ export async function createCours(
 export async function createEtudiant(
   formData: FormData
 ) {
+  if (LECTURE_SEULE) return;
+
   const nom = String(
     formData.get("nomEtudiant") ?? ""
   ).trim();
@@ -112,6 +120,8 @@ export async function createEtudiant(
 export async function createProfil(
   formData: FormData
 ) {
+  if (LECTURE_SEULE) return;
+
   const bio = String(
     formData.get("bio") ?? ""
   ).trim();
@@ -138,6 +148,8 @@ export async function createProfil(
 // Update formation
 
 export async function updateFormation(formData: FormData) {
+  if (LECTURE_SEULE) return;
+
   const id = Number(formData.get("id"));
   const nom = String(formData.get("nomFormation") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
@@ -158,6 +170,8 @@ export async function updateFormation(formData: FormData) {
 // Delete formation
 
 export async function deleteFormation(formData: FormData) {
+  if (LECTURE_SEULE) return;
+
   const id = Number(formData.get("id"));
 
   if (!id) {
@@ -177,6 +191,8 @@ export async function deleteFormation(formData: FormData) {
 // Update etudiant
 
 export async function updateEtudiant(formData: FormData) {
+  if (LECTURE_SEULE) return;
+
   const id = Number(formData.get("id"));
   const nom = String(formData.get("nomEtudiant") ?? "").trim();
 
@@ -207,6 +223,8 @@ export async function updateEtudiant(formData: FormData) {
 // Delete etudiant
 
 export async function deleteEtudiant(formData: FormData) {
+  if (LECTURE_SEULE) return;
+
   const id = Number(formData.get("id"));
 
   if (!id) {

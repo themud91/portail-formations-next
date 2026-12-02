@@ -16,6 +16,10 @@ import {
 // doc : https://nextjs.org/docs/app/guides/caching-without-cache-components#route-segment-config
 export const dynamic = "force-dynamic";
 
+// Mode demo public : lecture seule, sans formulaires ni boutons d'ecriture
+const lectureSeule = process.env.DEMO_LECTURE_SEULE === "true";
+const grise = lectureSeule ? "opacity-50 cursor-not-allowed" : "";
+
 // Classes Tailwind reutilisees
 const card =
   "rounded-xl border border-slate-200 bg-white p-5 shadow-sm";
@@ -79,6 +83,13 @@ export default async function GestionPage() {
           Gestion
         </h1>
 
+        {lectureSeule && (
+          <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-amber-900">
+            Mode démo : lecture seule. Les ajouts, modifications et
+            suppressions sont désactivés.
+          </p>
+        )}
+
 
         {/* ==================================
             A. GESTION DES FORMATIONS
@@ -96,7 +107,7 @@ export default async function GestionPage() {
 
             <div className="space-y-6 lg:col-span-1">
 
-              <div className={card}>
+              <div className={`${card} ${grise}`} inert={lectureSeule}>
 
                 <h3 className="mb-4 text-lg font-semibold">
                   Ajouter une formation
@@ -139,7 +150,7 @@ export default async function GestionPage() {
 
               {/* Relation 1:n */}
 
-              <div className={card}>
+              <div className={`${card} ${grise}`} inert={lectureSeule}>
 
                 <h3 className="mb-4 text-lg font-semibold">
                   Ajouter un cours
@@ -258,7 +269,10 @@ export default async function GestionPage() {
 
                     {/* Modifier / Supprimer */}
 
-                    <div className="mt-5 flex items-start gap-3">
+                    <div
+                      className={`mt-5 flex items-start gap-3 ${grise}`}
+                      inert={lectureSeule}
+                    >
 
                       <details className="flex-1">
 
@@ -340,7 +354,7 @@ export default async function GestionPage() {
 
               {/* Relation n:n */}
 
-              <div className={card}>
+              <div className={`${card} ${grise}`} inert={lectureSeule}>
 
                 <h3 className="mb-4 text-lg font-semibold">
                   Ajouter un étudiant
@@ -390,7 +404,7 @@ export default async function GestionPage() {
 
               {/* Relation 1:0..1 */}
 
-              <div className={card}>
+              <div className={`${card} ${grise}`} inert={lectureSeule}>
 
                 <h3 className="mb-4 text-lg font-semibold">
                   Ajouter un profil
@@ -494,7 +508,10 @@ export default async function GestionPage() {
 
                     {/* Modifier / Supprimer */}
 
-                    <div className="mt-5 flex items-start gap-3">
+                    <div
+                      className={`mt-5 flex items-start gap-3 ${grise}`}
+                      inert={lectureSeule}
+                    >
 
                       <details className="flex-1">
 
